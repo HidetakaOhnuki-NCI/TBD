@@ -83,26 +83,10 @@ run them independently of the CLI package's CI).
 ## Safe public release
 
 This toolkit does not make network connections, invoke remote shell
-commands, or read credentials at analysis time. Release tooling for the CLI
-package operates offline and reports only a relative path plus a rule name;
-it does not echo a matched secret value.
-
-```bash
-python tools/audit_public_package.py .
-python tools/build_public_archive.py . ../retina-vessel-density-public.zip
-python tools/audit_public_package.py ../retina-vessel-density-public.zip
-```
-
-Upload only an audited package directory or its audited archive. Do not
-upload the surrounding workspace, version-control history from another
-project, virtual environments, caches, logs, or local provenance records.
-
-`ib4mask` ships its own equivalent, offline release-boundary scanner:
-
-```bash
-cd ib4mask
-python scripts/check_public_release.py .
-```
+commands, or read credentials at analysis time. Upload only an audited
+package directory or its audited archive. Do not upload the surrounding
+workspace, version-control history from another project, virtual
+environments, caches, logs, or local provenance records.
 
 ## License
 
