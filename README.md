@@ -29,6 +29,8 @@ A small Python package that measures Isolectin B4-positive pixels in ten
 concentric zones centered on an annotated optic-nerve location, from whole
 retinal images.
 
+![Retinal vessel-density CLI workflow](docs/images/cli_workflow.png)
+
 ```bash
 python -m venv .venv
 python -m pip install -e ".[test]"
