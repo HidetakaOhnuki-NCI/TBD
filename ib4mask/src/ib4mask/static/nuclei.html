@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endothelial Nucleus Review</title><link rel="stylesheet" href="/nuclei.css"></head>
+<body>
+<header><a href="/">IB4 annotation</a><h1>Review endothelial nuclei</h1><button id="train">Train / update model</button><button id="approve">Approve exact model</button><span id="model-status"></span></header>
+<main>
+  <aside><label>Retina <select id="retina-filter"></select></label><label>Review state <select id="state-filter"><option>All</option><option>Unreviewed</option><option>Uncertain</option><option>Endothelial</option><option>Not endothelial</option></select></label><div id="progress"></div><div id="candidates"></div></aside>
+  <section><div class="viewer-tools"><button id="projection">Maximum projection</button><label>Z plane <input id="z" type="range" min="0" max="0" value="0"><span id="z-value">0</span></label></div><img id="preview" alt="DAPI and IB4 nucleus QC"><h2 id="candidate-title">Select a nucleus</h2><div id="probability"></div>
+  <div class="labels"><button id="endothelial">Endothelial (E)</button><button id="not-endothelial">Not endothelial (N)</button><button id="uncertain">Uncertain (U)</button><button id="undo-label">Undo</button><button id="redo-label">Redo</button><button id="approve-topology">Approve Retina topology QC</button></div><p id="message">Uncertain candidates are shown first.</p></section>
+</main><script src="/nuclei.js"></script></body></html>

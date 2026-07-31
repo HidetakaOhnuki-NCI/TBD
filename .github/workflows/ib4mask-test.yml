@@ -1,0 +1,59 @@
+name: ib4mask-test
+
+on:
+  push:
+    paths:
+      - "ib4mask/**"
+      - ".github/workflows/ib4mask-test.yml"
+  pull_request:
+    paths:
+      - "ib4mask/**"
+      - ".github/workflows/ib4mask-test.yml"
+
+defaults:
+  run:
+    working-directory: ib4mask
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install --require-hashes -r environments/requirements-dev.lock.txt
+      - run: python -m pip install --no-deps -e .
+      - run: python -m compileall -q src examples scripts
+      - run: python -m pytest -q
+      - run: node --check src/ib4mask/static/app.js
+      - run: node --check src/ib4mask/static/nuclei.js
+
+  wheel-e2e:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ib4mask
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build
+      - run: python -m build
+      - run: python -m venv wheel-test
+      - run: wheel-test/bin/python -m pip install --require-hashes -r environments/requirements-linux-py312.lock.txt
+      - run: wheel-test/bin/python -m pip install --no-deps dist/ib4mask-0.3.0.dev0-py3-none-any.whl
+      - run: wheel-test/bin/ib4-mask self-check
+      - run: wheel-test/bin/python examples/synthetic_retina/generate.py .verification/synthetic
+      - run: wheel-test/bin/ib4-mask nuclei-plan --input .verification/synthetic/images --metadata .verification/synthetic/metadata --project-inputs .verification/synthetic/project_inputs --run-dir .verification/run
+      - run: wheel-test/bin/ib4-mask nuclei-run-local --manifest .verification/run/manifest.json --workers 2
+      - run: wheel-test/bin/ib4-mask nuclei-bundle-check .verification/run/final/endothelial_nuclei
