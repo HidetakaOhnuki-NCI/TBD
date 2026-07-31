@@ -11,8 +11,8 @@ FOXO1 protein in endothelial cells (Isolectin B4 positive cells, Tool 2).
 
 | I want to... | Use | Details |
 |---|---|---|
-| Measure vessel density in ten concentric zones from clean RGBA images, using a Python environment I control | `retina-vessel-density` CLI | [docs/cli_tool.md](docs/cli_tool.md) |
-| Run entirely from a browser on Windows with no Python install, and quantify FOXO1 inside the IB4-positive vascular territory (with FDR control and optic-nerve Q1–Q4 quadrants) | `ib4mask` (IB4/FOXO1 Portable App) | [docs/portable_app.md](docs/portable_app.md) |
+| Measure vessel density in ten concentric zones from whole mount retinal images by confocal microscopy | `retina-vessel-density` CLI | [docs/cli_tool.md](docs/cli_tool.md) |
+| Quantification of FOXO1 protein in Isolectin B4-positive vascular regions is performed by calculating the false discovery rate of the FOXO1 signal at each individual pixel. All these quantification processes were integrated and implemented as a web browser interface that requires no coding | `ib4mask` (IB4/FOXO1 Portable App) | [docs/portable_app.md](docs/portable_app.md) |
 
 ```mermaid
 flowchart LR
