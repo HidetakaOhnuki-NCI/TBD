@@ -78,10 +78,31 @@ if ($Port -eq 0) { $Port = [int]$Config.port }
 
 $Python = Join-Path $PSScriptRoot "runtime\python.exe"
 $Application = Join-Path $PSScriptRoot "app\ib4_mask.py"
-foreach ($Required in @($Python, $Application, $InputDir, $ProjectDir)) {
+foreach ($Required in @($Python, $Application)) {
     if (-not (Test-Path -LiteralPath $Required)) { throw "Required path not found: $Required" }
 }
 if ($Port -lt 1 -or $Port -gt 65535) { throw "Port must be between 1 and 65535: $Port" }
+
+if (-not (Test-Path -LiteralPath $ProjectDir)) {
+    New-Item -ItemType Directory -Path $ProjectDir -Force | Out-Null
+}
+
+if (-not (Test-Path -LiteralPath $InputDir)) {
+    New-Item -ItemType Directory -Path $InputDir -Force | Out-Null
+    Write-Host ""
+    Write-Host "The input image folder did not exist, so it was created for you:"
+    Write-Host "  $InputDir"
+    Write-Host ""
+    Write-Host "Copy your multi-channel TIFF z-stack images into that folder, then"
+    Write-Host "double-click launch_browser.cmd again to start the browser UI."
+    Write-Host ""
+    Write-Host "[JA] 入力画像フォルダーが見つからなかったため、以下の場所に作成しました:"
+    Write-Host "  $InputDir"
+    Write-Host "[JA] このフォルダーに解析したいTIFF画像をコピーしてから、"
+    Write-Host "[JA] もう一度 launch_browser.cmd をダブルクリックしてください。"
+    Write-Host ""
+    exit 1
+}
 
 $env:PYTHONPATH = Join-Path $PSScriptRoot "app\src"
 Write-Host "Starting IB4/FOXO1 Browser on http://127.0.0.1:$Port"
