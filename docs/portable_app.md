@@ -68,12 +68,48 @@ flowchart LR
     F --> G
 ```
 
-## Screenshot
+## Workflow illustrated with screenshots
 
-![IB4/FOXO1 Browser UI](images/webapp_screenshot.png)
+The following screenshots show how the browser workflow converts a retinal
+z-stack into the IB4 vascular territory used for pixel-level FOXO1 analysis.
+The displayed overlays are explanatory views and are not themselves analysis
+inputs.
 
-*(placeholder — replace with an actual screenshot of the running app; see
-"Contributing a screenshot" below)*
+### Step 1 — Mark the Retina ROI and exclusions
+
+Use the browser annotation interface to mark the vascular-bed analysis region
+as the Retina ROI (cyan) and debris, cornea, or nonspecific signal as the
+Exclusion ROI (red). Only the retained retinal territory proceeds to automated
+segmentation.
+
+![Manual Retina ROI and debris-exclusion annotation in the browser](images/portable_workflow_step1.png)
+
+### Step 2 — Identify the IB4-positive area
+
+Within the annotated vascular bed, the per-retina three-component GMM separates
+background, weak IB4, and strong IB4 intensity components. The resulting
+threshold defines the IB4-positive mask. A single z-plane can still contain
+IB4-weak or IB4-negative openings around endothelial nuclei.
+
+![Three-component GMM thresholding and identification of the IB4-positive area](images/portable_workflow_step2.png)
+
+### Step 3 — Combine IB4 masks through the z-stack
+
+The program combines the z-specific IB4 masks by logical OR. Vessel signal
+present in other planes therefore fills many nuclear-region openings seen in a
+single plane and produces the 2D IB4-union territory used downstream.
+
+![Z-stack combination of IB4 masks to form the IB4-union territory](images/portable_workflow_step3.png)
+
+### Step 4 — Identify FOXO1-positive pixels by FDR
+
+The FOXO1 channel is background corrected, and a local-null model assigns a
+q-value to each pixel using Benjamini–Hochberg FDR control. The q-value map and
+intensity histogram show the `q ≤ 0.05` and `q ≤ 0.01` thresholds used to
+distinguish FOXO1 signal from background noise before downstream
+quantification.
+
+![Pixel-level FOXO1 FDR map and intensity thresholds](images/portable_workflow_step4.png)
 
 ## Download the Windows portable build
 
@@ -196,10 +232,3 @@ Get-FileHash -Algorithm SHA256 -Path (Get-ChildItem -Recurse -File) |
   images should be reviewed alongside the numeric summaries.
 - See [`ib4mask/README.md`](../ib4mask/README.md) for the package's own
   reproducibility and provenance requirements.
-
-## Contributing a screenshot
-
-If you have access to a running instance, replace
-`docs/images/webapp_screenshot.png` with an actual capture of the browser
-UI (the landing page, the GMM stage, or the Q1–Q4 QC gallery all work) and
-remove the placeholder note above.
