@@ -7,10 +7,11 @@ inferred from a filename.
 
 [← Back to repository overview](../README.md)
 
-![Documentation-only concentric annotation](../examples/example_retina_annotated.png)
+![Workflow from annotated retinal image and JSON validation through concentric-zone analysis, CSV output, and statistical plotting](images/cli_workflow.png)
 
-The bundled image is a reduced, metadata-free, documentation-only example. It
-is not an analysis input because the visible overlays change image channels.
+The workflow includes a reduced, metadata-free, documentation-only retinal
+example. It is not an analysis input because the visible overlays change image
+channels.
 
 ## Install
 
