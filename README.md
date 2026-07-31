@@ -1,8 +1,7 @@
 # Retina Vessel Density & FOXO1 Quantification Toolkit
 
-Two complementary, reproducibility-focused tools for quantifying retinal
-vascular images. They share a domain — retinal vessel imaging — but differ
-in what they measure, what they require, and how they are distributed.
+Two complementary tools for quantifying retinal vessel density (Tool 1) and
+FOXO1 protein in endothelial cells (Isolectin B4 positive cells, Tool 2).
 
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](docs/cli_tool.md)
