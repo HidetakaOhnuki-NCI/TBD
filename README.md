@@ -94,3 +94,13 @@ Both tools are MIT-licensed. The CLI package's terms are in [LICENSE](LICENSE);
 `ib4mask` carries its own identical-terms [`ib4mask/LICENSE`](ib4mask/LICENSE)
 and [`ib4mask/CITATION.cff`](ib4mask/CITATION.cff).
 
+## Citation
+
+Citation metadata are provided in [CITATION.cff](CITATION.cff).
+
+This tool was used in "Cereblon-dependent degradation of FOXO1 by selected
+next-generation CelMoDs inhibits angiogenesis" (Li, Ohnuki, et al.,
+Laboratory of Cellular Oncology, Center for Cancer Research, National Cancer
+Institute, National Institutes of Health), currently under submission; the
+full citation will be published after acceptance.
+

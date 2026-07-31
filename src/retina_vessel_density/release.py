@@ -13,7 +13,7 @@ import zipfile
 from PIL import Image
 
 
-TEXT_SUFFIXES = {".py", ".md", ".toml", ".json", ".csv", ".txt"}
+TEXT_SUFFIXES = {".py", ".md", ".toml", ".json", ".csv", ".txt", ".cff"}
 ALLOWED_SUFFIXES = TEXT_SUFFIXES | {".png"}
 ALLOWED_SPECIAL_FILES = {"LICENSE", ".gitignore"}
 PROHIBITED_PARTS = {
@@ -24,7 +24,6 @@ PROHIBITED_PARTS = {
 REPOSITORY_METADATA_PARTS = {".git"}
 GENERATED_PARTS = {".pytest_cache", "__pycache__", "build", "dist"}
 SENSITIVE_TOKEN_HASHES = {
-    "6183842e9dfc52f4347dc185a133b872b1a29104990d2c9f2bb6b40f01ad6945",
     "fa8c32c375e28203b7ed394010c8abb04099f8b25ef9032c01d98f72d64a652a",
     "f7eddddd337009c487b9cbf630e21657de7afa4825344086dcce15f76911f70b",
     "3899d1399cb462032c0dc4c12888e1f0a549f185902914034bc9217f9402ff8a",

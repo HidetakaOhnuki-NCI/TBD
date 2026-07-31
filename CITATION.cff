@@ -1,0 +1,95 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Retina Vessel Density & FOXO1 Quantification Toolkit"
+type: software
+version: 0.1.0
+date-released: 2026-07-31
+authors:
+  - family-names: Ohnuki
+    given-names: Hidetaka
+license: MIT
+repository-code: "https://github.com/HidetakaOhnuki-NCI/TBD"
+abstract: >-
+  Two complementary tools for quantifying retinal vessel density
+  (retina-vessel-density CLI) and FOXO1 protein in Isolectin B4-positive
+  endothelial cells (ib4mask Windows portable app / browser UI).
+keywords:
+  - retina
+  - vessel density
+  - FOXO1
+  - IB4
+  - reproducible research
+preferred-citation:
+  type: unpublished
+  title: >-
+    Cereblon-dependent degradation of FOXO1 by selected next-generation
+    CelMoDs inhibits angiogenesis
+  status: submitted
+  notes: >-
+    Li, Ohnuki, and Vo contributed equally to this work. This manuscript is
+    currently under peer review and has not yet been published. Full citation
+    details (journal, volume, DOI) will be added here after acceptance.
+  authors:
+    - family-names: Li
+      given-names: Lili
+      affiliation: >-
+        Laboratory of Cellular Oncology, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
+    - family-names: Ohnuki
+      given-names: Hidetaka
+      affiliation: >-
+        Laboratory of Cellular Oncology, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
+    - family-names: Vo
+      given-names: Mai Tram
+      affiliation: >-
+        Laboratory of Cellular Oncology, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
+    - family-names: Tran
+      given-names: Andy D.
+      affiliation: >-
+        Center for Cancer Research Microscopy Core, Laboratory of Cancer
+        Biology and Genetics, NCI, NIH, Bethesda, Maryland, USA
+    - family-names: Kruhlak
+      given-names: Michael
+      affiliation: >-
+        Center for Cancer Research Microscopy Core, Laboratory of Cancer
+        Biology and Genetics, NCI, NIH, Bethesda, Maryland, USA
+    - family-names: Wang
+      given-names: Yuyi
+      affiliation: >-
+        Laboratory of Cellular Oncology, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
+    - family-names: Feng
+      given-names: Jing-Xin
+      affiliation: >-
+        Laboratory of Cellular Oncology, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
+    - family-names: Wolcott
+      given-names: Karen
+      affiliation: >-
+        Laboratory of Genome Integrity, Flow Cytometry Core Facility, NCI,
+        NIH, Bethesda, Maryland, USA
+    - family-names: Bulut
+      given-names: Haydar
+      affiliation: >-
+        HIV and AIDS Malignancy Branch, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
+    - family-names: Yarchoan
+      given-names: Robert
+      affiliation: >-
+        HIV and AIDS Malignancy Branch, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
+    - family-names: Tosato
+      given-names: Giovanna
+      affiliation: >-
+        Laboratory of Cellular Oncology, Center for Cancer Research, National
+        Cancer Institute (NCI), National Institutes of Health, Bethesda, MD,
+        20892, USA
