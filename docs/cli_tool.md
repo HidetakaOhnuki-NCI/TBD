@@ -99,12 +99,10 @@ independent longitudinal model.
 measurements. It exists only to demonstrate deterministic plotting. See
 `examples/README.md` for the role of each example file.
 
-## Safe public release
+## Build an audited public archive
 
-This package does not make network connections, invoke shell commands, read
-credentials, or contain remote-compute configuration. Release tooling operates
-offline and reports only a relative path plus a rule name; it does not echo a
-matched secret value.
+For release boundaries and upload precautions, see
+[Safe public release](../README.md#safe-public-release).
 
 Audit the public tree:
 
@@ -118,10 +116,6 @@ Build and audit a deterministic archive outside the package directory:
 python tools/build_public_archive.py . ../retina-vessel-density-public.zip
 python tools/audit_public_package.py ../retina-vessel-density-public.zip
 ```
-
-Upload only this audited package directory or its audited archive. Do not upload
-the surrounding workspace, version-control history from another project,
-virtual environments, caches, logs, or local provenance records.
 
 ## Limitations
 
