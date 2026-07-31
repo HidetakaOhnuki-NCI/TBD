@@ -40,12 +40,13 @@ commands, the measurement definition, and known limitations.
 
 ## Tool 2: `ib4mask` — IB4/FOXO1 quantification (Windows portable app, browser UI)
 
-A retina image-analysis package for IB4 vascular-mask GMM segmentation,
-Retina-level FDR control of FOXO1 signal, and FOXO1 quantification within
-optic-nerve Q1–Q4 quadrants, from raw multi-channel TIFF z-stacks. Ships as
-a self-contained Windows x64 portable build (Python bundled, no install
-needed) driven entirely from a local browser UI; a source checkout also
-exposes a CLI and optional HPC/Slurm-scale nucleus-candidate preparation.
+A retina image-analysis package for IB4 vascular-mask Gaussian Mixture Model
+(GMM) segmentation, Retina-level False discovery rate (FDR) control of
+FOXO1 signal, and FOXO1 quantification within optic-nerve Q1–Q4 quadrants.
+Ships as a self-contained Windows x64 portable build (Python bundled, no
+install needed) driven entirely from a local browser UI; a source checkout
+also exposes a CLI and optional High Performance Computer (HPC)/Slurm-scale
+nucleus-candidate preparation.
 
 ```powershell
 # after extracting the release ZIP next to your TIFF folder
