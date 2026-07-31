@@ -32,8 +32,8 @@ Port:    8765
 
 ```powershell
 .\launch_browser.ps1 `
-  -InputDir "D:\path\to\TIFF" `
-  -ProjectDir "D:\path\to\project" `
+  -InputDir <path-to-your-TIFF-folder> `
+  -ProjectDir <path-to-your-project-folder> `
   -Port 8765
 ```
 

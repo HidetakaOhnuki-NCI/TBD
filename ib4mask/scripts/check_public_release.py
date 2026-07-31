@@ -32,6 +32,7 @@ _SELF_REFERENTIAL = {
     "tests/test_nucleus_manifest.py",
     "tests/test_nucleus_plan.py",
     "tests/test_hpc_scripts.py",
+    "tests/test_windows_portable_builder.py",
 }
 _WINDOWS_PATH = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/]")
 _UNC_PATH = re.compile(r"\\\\[A-Za-z0-9._-]+[\\/]")
