@@ -1,0 +1,9 @@
+{
+  "image": "example_retina_annotated.png",
+  "center_x": 549,
+  "center_y": 462,
+  "retina_r": 391,
+  "px_per_mm": 202.24638403990025,
+  "group": "Example",
+  "documentation_only": true
+}
