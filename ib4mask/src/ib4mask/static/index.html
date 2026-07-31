@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IB4 Mask Annotation</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/gallery.css"></head>
+<body>
+  <aside><h1>IB4 Annotation</h1><div id="progress"></div><div id="image-list"></div></aside>
+  <main>
+    <nav id="workflow-nav" aria-label="Analysis workflow">
+      <div id="step-select" class="workflow-step"><span>1</span>Select images</div>
+      <div id="step-annotate" class="workflow-step"><span>2</span>Annotate</div>
+      <div id="step-analyze" class="workflow-step"><span>3</span>Analyze with GMM</div>
+      <div id="step-foxo1-union" class="workflow-step"><span>4</span>Quantify FOXO1</div>
+      <div id="step-results" class="workflow-step"><span>5</span>Results</div>
+    </nav>
+    <section id="analysis-action">
+      <div><strong id="analysis-heading">Complete annotations to enable analysis</strong><div id="analysis-guidance">Select images, mark retina ROI and exclusions, then complete each image.</div></div>
+      <button id="analyze">Analyze all images with GMM</button>
+    </section>
+    <section id="analysis-progress" hidden aria-live="polite">
+      <div class="processing-heading">Per-retina GMM analysis and mask generation</div>
+      <div id="analysis-stage">Waiting</div>
+      <progress id="analysis-progress-bar" max="100" value="0"></progress>
+      <div class="processing-row"><span id="analysis-percent">0%</span><span id="analysis-detail">Preparing analysis.</span></div>
+    </section>
+    <section id="foxo1-union-action">
+      <div><strong>Generate 2D IB4 union and quantify FOXO1</strong>
+        <div id="foxo1-union-guidance">Complete the per-retina IB4 analysis first. Apply 100 &micro;m rolling-ball per Z, create a maximum-intensity projection, and fit a per-Retina 3-component GMM inside the 2D IB4 union.</div>
+        <label class="overwrite-warning"><input id="foxo1-union-overwrite" type="checkbox">Explicitly replace existing matching Retina results</label>
+      </div>
+      <button id="foxo1-union-run" disabled>Generate and quantify</button>
+    </section>
+    <section id="foxo1-union-progress" hidden aria-live="polite">
+      <div class="processing-heading">2D IB4 union and FOXO1 quantification</div>
+      <div id="foxo1-union-stage">Waiting</div>
+      <progress id="foxo1-union-progress-bar" max="100" value="0"></progress>
+      <div class="processing-row"><span id="foxo1-union-percent">0%</span><span id="foxo1-union-detail">Preparing inputs.</span></div>
+      <ul id="foxo1-union-failures"></ul>
+    </section>
+    <section id="foxo1-union-results" hidden>
+      <div class="results-heading"><strong>FOXO1 within the smoothed 2D IB4-positive territory</strong><span>Primary metrics: FOXO1+ area and integrated intensity</span></div>
+      <div>Output: <code id="foxo1-union-output"></code></div>
+      <div id="foxo1-union-gallery" aria-label="Per-Retina FOXO1 QC gallery"></div>
+      <div class="results-table-scroll"><table id="foxo1-union-table"><thead><tr>
+        <th>Retina</th><th>z planes</th><th>Backend</th><th>IB4 union area (um2)</th><th>FOXO1 threshold</th>
+        <th class="primary-metric">FOXO1+ area (um2)</th><th>FOXO1+ fraction</th><th class="primary-metric">FOXO1+ integrated intensity</th>
+        <th>FOXO1+ mean</th><th>FOXO1+ median</th><th>FOXO1+ maximum</th><th>Total time (s)</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+    <section id="histogram-results" hidden>
+      <div class="results-heading"><strong>Per-retina IB4 intensity distributions</strong><span>Linear axes; relative frequency; valid retina ROI only</span></div>
+      <div id="histogram-gallery" aria-label="Individual retina intensity histograms"></div>
+    </section>
+    <header>
+      <button id="exclude-tool" class="active">Exclusion (red)</button><button id="retina-tool">Retina ROI (cyan)</button><button id="eraser">Eraser</button>
+      <label>Brush size <input id="brush-width" type="range" min="1" max="2000" value="200"><input id="brush-width-number" type="number" min="1" max="10000" value="200"> px</label>
+      <button id="undo">Undo</button><button id="redo">Redo</button><button id="zoom-out">-</button><button id="zoom-in">+</button><button id="fit">Fit</button>
+      <label><input id="show-exclude" type="checkbox" checked>Show exclusion</label><label><input id="show-retina" type="checkbox" checked>Show retina ROI</label><button id="clear-layer">Clear active layer</button>
+      <button id="complete">Complete and next</button>
+    </header>
+    <section id="rgb-controls" aria-label="Preview RGB intensity controls">
+      <strong>Preview RGB</strong>
+      <label class="red-channel">Red <input id="red-gain" type="range" min="0" max="3" step="0.1" value="1"><span id="red-gain-value">1.0×</span></label>
+      <label class="green-channel">Green <input id="green-gain" type="range" min="0" max="3" step="0.1" value="1"><span id="green-gain-value">1.0×</span></label>
+      <label class="blue-channel">Blue <input id="blue-gain" type="range" min="0" max="3" step="0.1" value="1"><span id="blue-gain-value">1.0×</span></label>
+      <button id="reset-rgb">Reset RGB</button>
+      <span class="rgb-note">Display only; does not change analysis data.</span>
+    </section>
+    <div id="message">Select an image from the list.</div>
+    <section id="processing-panel" hidden aria-live="polite">
+      <div class="processing-heading">Saving annotation and generating full-resolution masks</div>
+      <div id="processing-stage">Waiting</div>
+      <progress id="completion-progress" max="100" value="0"></progress>
+      <div class="processing-row"><span id="processing-percent">0%</span><span id="processing-detail">Please wait. Do not click Complete again.</span></div>
+    </section>
+    <div id="viewport"><canvas id="canvas"></canvas></div>
+  </main>
+  <script src="/app.js"></script>
+</body></html>

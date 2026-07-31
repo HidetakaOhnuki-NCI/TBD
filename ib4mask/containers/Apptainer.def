@@ -1,0 +1,34 @@
+Bootstrap: docker
+From: python:3.12.13-slim-bookworm@sha256:d50fb7611f86d04a3b0471b46d7557818d88983fc3136726336b2a4c657aa30b
+
+%labels
+    org.ib4mask.foxo1-background "Sternberg rolling-ball, 100 um per Z"
+    org.ib4mask.reference-backend "CPU"
+
+%help
+    This image contains the reproducible CPU reference workflow.
+    A CUDA 12 image may install the gpu-cu12 package extra and run with
+    apptainer exec --nv, but GPU output is accepted only after the built-in
+    CPU-equivalence check; otherwise processing falls back to CPU.
+
+%files
+    environments/requirements-linux-py312.lock.txt /opt/ib4mask/requirements.lock.txt
+    dist/ib4mask-0.3.0.dev0-py3-none-any.whl /opt/ib4mask/wheels/ib4mask-0.3.0.dev0-py3-none-any.whl
+
+%post
+    python -m pip install --require-hashes --no-cache-dir -r /opt/ib4mask/requirements.lock.txt
+    python -m pip install --no-deps --no-cache-dir /opt/ib4mask/wheels/ib4mask-0.3.0.dev0-py3-none-any.whl
+
+%environment
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+    export PYTHONHASHSEED=0
+    export OMP_NUM_THREADS=1
+    export OPENBLAS_NUM_THREADS=1
+    export MKL_NUM_THREADS=1
+
+%runscript
+    exec ib4-mask "$@"
+
+%test
+    ib4-mask self-check

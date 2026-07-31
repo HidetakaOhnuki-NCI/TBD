@@ -1,0 +1,8 @@
+numpy>=2.0,<3
+scipy>=1.14,<2
+scikit-image>=0.25,<0.27
+scikit-learn>=1.6,<2
+tifffile>=2025.6
+pillow>=11,<13
+psutil>=7,<8
+pytest>=8,<10

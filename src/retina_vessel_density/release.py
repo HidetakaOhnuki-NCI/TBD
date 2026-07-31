@@ -95,7 +95,11 @@ def _path_findings(relative: str) -> list[Finding]:
 
 
 def audit_tree(
-    root: Path | str, *, ignore_repository_metadata: bool = False
+    root: Path | str,
+    *,
+    ignore_repository_metadata: bool = False,
+    ignore_dirs: frozenset[str] = frozenset(),
+    ignore_paths: frozenset[str] = frozenset(),
 ) -> list[Finding]:
     base = Path(root).resolve()
     if not base.is_dir():
@@ -109,6 +113,12 @@ def audit_tree(
         ):
             continue
         if any(part.casefold() in GENERATED_PARTS for part in PurePosixPath(relative).parts):
+            continue
+        if ignore_dirs and any(
+            part.casefold() in ignore_dirs for part in PurePosixPath(relative).parts
+        ):
+            continue
+        if ignore_paths and relative in ignore_paths:
             continue
         if path.is_symlink():
             findings.append(Finding(relative, "symlink"))
@@ -160,12 +170,20 @@ def audit_archive(path: Path | str) -> list[Finding]:
     return sorted(set(findings))
 
 
-def build_public_archive(root: Path | str, output: Path | str) -> Path:
+def build_public_archive(
+    root: Path | str,
+    output: Path | str,
+    *,
+    ignore_dirs: frozenset[str] = frozenset(),
+    ignore_paths: frozenset[str] = frozenset(),
+) -> Path:
     base = Path(root).resolve()
     destination = Path(output).resolve()
     if destination == base or base in destination.parents:
         raise ValueError("Archive output must be outside the public tree")
-    findings = audit_tree(base, ignore_repository_metadata=True)
+    findings = audit_tree(
+        base, ignore_repository_metadata=True, ignore_dirs=ignore_dirs, ignore_paths=ignore_paths
+    )
     if findings:
         raise ValueError(f"Public tree audit failed with {len(findings)} finding(s)")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -175,9 +193,10 @@ def build_public_archive(root: Path | str, output: Path | str) -> Path:
             for item in base.rglob("*")
             if item.is_file()
             and not any(
-                part.casefold() in (GENERATED_PARTS | REPOSITORY_METADATA_PARTS)
+                part.casefold() in (GENERATED_PARTS | REPOSITORY_METADATA_PARTS | ignore_dirs)
                 for part in PurePosixPath(_safe_relative(item, base)).parts
             )
+            and _safe_relative(item, base) not in ignore_paths
         )
         for path in sorted(files):
             relative = _safe_relative(path, base)
