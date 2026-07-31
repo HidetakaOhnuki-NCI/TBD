@@ -284,11 +284,14 @@ def test_nuclei_finalize_cli_success_failure_and_help(
 
 
 def _junction_or_skip(link: Path, target: Path) -> None:
-    completed = subprocess.run(
-        ["cmd", "/c", "mklink", "/J", str(link), str(target)],
-        capture_output=True,
-        text=True,
-    )
+    try:
+        completed = subprocess.run(
+            ["cmd", "/c", "mklink", "/J", str(link), str(target)],
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        pytest.skip("junction unavailable: 'cmd' is not present on this platform")
     if completed.returncode:
         pytest.skip(f"junction unavailable: {completed.stderr or completed.stdout}")
 
