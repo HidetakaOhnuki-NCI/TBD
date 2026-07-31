@@ -25,9 +25,9 @@ flowchart LR
 
 ## Tool 1: `retina-vessel-density` (CLI)
 
-A small Python package that measures vessel-positive pixels in ten
-concentric zones centered on an annotated optic-nerve location, from clean
-RGBA images with explicit JSON annotations.
+A small Python package that measures Isolectin B4-positive pixels in ten
+concentric zones centered on an annotated optic-nerve location, from whole
+retinal images.
 
 ```bash
 python -m venv .venv
