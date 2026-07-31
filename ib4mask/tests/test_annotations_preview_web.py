@@ -62,7 +62,7 @@ def test_annotation_json_roundtrip_is_versioned_and_atomic(tmp_path):
     save_annotation(path, _document())
     loaded = load_annotation(path)
     assert loaded == _document()
-    assert json.loads(path.read_text(encoding="utf-8"))["schema_version"] == 1
+    assert json.loads(path.read_text(encoding="utf-8"))["schema_version"] == 2
 
 
 def test_invalid_stroke_outside_image_is_rejected():

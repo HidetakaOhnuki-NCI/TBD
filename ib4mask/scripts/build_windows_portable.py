@@ -251,7 +251,7 @@ def _portable_readme() -> str:
 別の場所を使用する場合はPowerShellから次のように上書きできます。
 
 ```powershell
-.\\launch_browser.ps1 -InputDir "X:\\path\\TIFF" -ProjectDir "X:\\path\\project" -Port 8765
+.\\launch_browser.ps1 -InputDir <path-to-your-TIFF-folder> -ProjectDir <path-to-your-project-folder> -Port 8765
 ```
 
 対応環境: Windows x64。Python、Git、Codexの別途インストールは不要です。
