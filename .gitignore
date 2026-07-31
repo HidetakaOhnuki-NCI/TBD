@@ -8,4 +8,30 @@ dist/
 *.log
 *.png
 !examples/example_retina_annotated.png
+!docs/images/*.png
+
+# IB4/FOXO1 Portable App (ib4mask): bundled runtime, user project data,
+# generated data, and built ZIPs are release/analysis artifacts, not source —
+# do not commit them.
+ib4mask/.venv/
+ib4mask/build/
+ib4mask/dist/
+ib4mask/portable_dist/
+ib4mask/*.egg-info/
+ib4mask/.work/
+ib4mask/.worktrees/
+ib4mask/runtime/
+ib4mask/local_project/
+ib4mask/*.zip
+ib4mask/*.sha256
+ib4mask/**/*.tif
+ib4mask/**/*.tiff
+ib4mask/**/*.lif
+ib4mask/**/*.npy
+ib4mask/**/*.npz
+ib4mask/**/*.joblib
+ib4mask/IB4_manual_project*/
+ib4mask/endothelial_nuclei/
+ib4mask/foxo1_quantification/
+!ib4mask/examples/**/*.png
 

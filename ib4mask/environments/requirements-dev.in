@@ -1,0 +1,4 @@
+-r requirements-windows-py312.in
+build>=1.2,<2
+pip-tools>=7,<8
+pytest>=8,<10

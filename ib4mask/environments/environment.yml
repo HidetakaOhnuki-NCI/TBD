@@ -1,0 +1,11 @@
+name: ib4mask-paper
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.13
+  - pip
+
+# This minimal Conda bootstrap is paired with the hashed CPU lock file.
+# CUDA 12 is optional and must be added explicitly with the package extra:
+#   python -m pip install ".[gpu-cu12]"
+# Do not install the CUDA extra on non-NVIDIA or non-CUDA hosts.

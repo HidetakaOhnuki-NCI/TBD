@@ -1,133 +1,112 @@
-# Retina Vessel Density
+# Retina Vessel Density & FOXO1 Quantification Toolkit
 
-A small, reproducible Python package for measuring vessel-positive pixels in
-ten concentric zones centered on an annotated optic-nerve location. Images,
-group labels, and annotation geometry are provided explicitly; no condition is
-inferred from a filename.
+Two complementary, reproducibility-focused tools for quantifying retinal
+vascular images. They share a domain — retinal vessel imaging — but differ
+in what they measure, what they require, and how they are distributed.
 
-![Documentation-only concentric annotation](examples/example_retina_annotated.png)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](docs/cli_tool.md)
+[![Windows Portable](https://img.shields.io/badge/Windows-portable%20x64-informational)](docs/portable_app.md)
 
-The bundled image is a reduced, metadata-free, documentation-only example. It
-is not an analysis input because the visible overlays change image channels.
+## Which tool do I need?
 
-## Install
+| I want to... | Use | Details |
+|---|---|---|
+| Measure vessel density in ten concentric zones from clean RGBA images, using a Python environment I control | `retina-vessel-density` CLI | [docs/cli_tool.md](docs/cli_tool.md) |
+| Run entirely from a browser on Windows with no Python install, and quantify FOXO1 inside the IB4-positive vascular territory (with FDR control and optic-nerve Q1–Q4 quadrants) | `ib4mask` (IB4/FOXO1 Portable App) | [docs/portable_app.md](docs/portable_app.md) |
 
-Python 3.11 or newer is required.
+```mermaid
+flowchart LR
+    A[Retinal image data] --> B{Which question?}
+    B -->|Concentric-zone vessel density| C[retina-vessel-density CLI]
+    B -->|IB4 vascular territory + FOXO1| D[ib4mask Portable App]
+    C --> E[CSV + group-comparison plot]
+    D --> F[Q1-Q4 CSV/XLSX + QC images]
+```
+
+## Tool 1: `retina-vessel-density` (CLI)
+
+A small Python package that measures vessel-positive pixels in ten
+concentric zones centered on an annotated optic-nerve location, from clean
+RGBA images with explicit JSON annotations.
 
 ```bash
 python -m venv .venv
 python -m pip install -e ".[test]"
-python -m pytest -q
+retina-vessel-density analyze --images clean_images --annotations annotations --output results.csv
 ```
 
-## Input schema
+See [docs/cli_tool.md](docs/cli_tool.md) for the full input schema, all
+commands, the measurement definition, and known limitations.
 
-Analysis requires a directory of clean RGBA PNG images and a directory of JSON
-sidecars. Each JSON document identifies its matching image explicitly:
+## Tool 2: `ib4mask` — IB4/FOXO1 quantification (Windows portable app, browser UI)
 
-```json
-{
-  "image": "sample.png",
-  "center_x": 512,
-  "center_y": 500,
-  "retina_r": 420,
-  "px_per_mm": 210.0,
-  "group": "Example A",
-  "documentation_only": false
-}
+A retina image-analysis package for IB4 vascular-mask GMM segmentation,
+Retina-level FDR control of FOXO1 signal, and FOXO1 quantification within
+optic-nerve Q1–Q4 quadrants, from raw multi-channel TIFF z-stacks. Ships as
+a self-contained Windows x64 portable build (Python bundled, no install
+needed) driven entirely from a local browser UI; a source checkout also
+exposes a CLI and optional HPC/Slurm-scale nucleus-candidate preparation.
+
+```powershell
+# after extracting the release ZIP next to your TIFF folder
+.\launch_browser.cmd
 ```
 
-Coordinates and radius are expressed in image pixels. Calibration is optional;
-when present, it must be positive. Group labels are user-supplied metadata and
-must not encode private specimen information.
+See [docs/portable_app.md](docs/portable_app.md) for download links, setup,
+the full pipeline, and how to read the output tables.
 
-## Commands
-
-Validate image and annotation pairs:
-
-```bash
-retina-vessel-density validate --images clean_images --annotations annotations
-```
-
-Analyze all valid pairs:
-
-```bash
-retina-vessel-density analyze \
-  --images clean_images \
-  --annotations annotations \
-  --output results.csv
-```
-
-Plot an explicitly labeled two-group result table:
-
-```bash
-retina-vessel-density plot \
-  --input examples/example_results.csv \
-  --output example_plot.png \
-  --seed 42
-```
-
-## Measurement definition
-
-The package composites RGBA pixels on black, treats the red channel as vessel
-signal and the blue channel as tissue signal, and calculates a separate
-image-wide Otsu threshold for each channel. The annotated radius is divided
-into ten non-overlapping annuli.
-
-The historical density definition is preserved:
+## Repository layout
 
 ```text
-100 * red-positive pixels / blue-positive pixels
+TBD/
+├── README.md                  # this page
+├── docs/
+│   ├── cli_tool.md            # retina-vessel-density CLI details
+│   ├── portable_app.md        # ib4mask / IB4/FOXO1 Portable App details
+│   └── images/                # screenshots referenced from docs/
+├── examples/                  # CLI sample images/annotations/results
+├── src/retina_vessel_density/ # CLI package source
+├── ib4mask/                   # ib4mask package source (see ib4mask/README.md)
+│   ├── src/ib4mask/           # Flask-based browser UI + analysis pipeline
+│   ├── tests/, docs/, examples/, scripts/
+│   ├── containers/, hpc/      # optional Slurm/Apptainer nucleus-prep support
+│   └── README.md, README_ja.md, LICENSE, CITATION.cff
+├── tools/                     # offline public-release audit scripts (CLI tool)
+└── tests/                     # CLI package tests
 ```
 
-If red-positive pixels exceed blue-positive pixels, the denominator changes to
-all pixels in that annulus so the reported value remains bounded. Every output
-row records `denom_type`, making this fallback visible. Review this denominator
-policy for the intended scientific application before interpreting results.
-
-The plotting command shows image-level values, mean and sample standard
-deviation. It performs a two-sided Mann-Whitney U test in each zone and applies
-Holm adjustment across zones. Repeated zones from the same image are not an
-independent longitudinal model.
-
-## Example data
-
-`examples/example_results.csv` contains illustrative values, not experimental
-measurements. It exists only to demonstrate deterministic plotting. See
-`examples/README.md` for the role of each example file.
+`ib4mask` is vendored as a self-contained subproject: it keeps its own
+license, citation metadata, and test suite (`.github/workflows/ib4mask-*.yml`
+run them independently of the CLI package's CI).
 
 ## Safe public release
 
-This package does not make network connections, invoke shell commands, read
-credentials, or contain remote-compute configuration. Release tooling operates
-offline and reports only a relative path plus a rule name; it does not echo a
-matched secret value.
-
-Audit the public tree:
+This toolkit does not make network connections, invoke remote shell
+commands, or read credentials at analysis time. Release tooling for the CLI
+package operates offline and reports only a relative path plus a rule name;
+it does not echo a matched secret value.
 
 ```bash
 python tools/audit_public_package.py .
-```
-
-Build and audit a deterministic archive outside the package directory:
-
-```bash
 python tools/build_public_archive.py . ../retina-vessel-density-public.zip
 python tools/audit_public_package.py ../retina-vessel-density-public.zip
 ```
 
-Upload only this audited package directory or its audited archive. Do not upload
-the surrounding workspace, version-control history from another project,
-virtual environments, caches, logs, or local provenance records.
+Upload only an audited package directory or its audited archive. Do not
+upload the surrounding workspace, version-control history from another
+project, virtual environments, caches, logs, or local provenance records.
 
-## Limitations
+`ib4mask` ships its own equivalent, offline release-boundary scanner:
 
-- Segmentation quality depends on channel preparation and per-image thresholds.
-- The fallback denominator is not identical to the usual tissue-positive-area
-  denominator.
-- The scale calibration is recorded but cancels from the pixel-area ratio.
-- Biological replication, paired samples, and repeated-zone dependence require
-  a study-specific statistical model beyond this demonstration.
-- The annotation GUI used to create coordinates is not bundled; annotation JSON
-  can be produced with any tool that preserves image-coordinate geometry.
+```bash
+cd ib4mask
+python scripts/check_public_release.py .
+```
+
+## License
+
+Both tools are MIT-licensed. The CLI package's terms are in [LICENSE](LICENSE);
+`ib4mask` carries its own identical-terms [`ib4mask/LICENSE`](ib4mask/LICENSE)
+and [`ib4mask/CITATION.cff`](ib4mask/CITATION.cff).
 
