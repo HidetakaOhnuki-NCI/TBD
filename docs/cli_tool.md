@@ -1,9 +1,9 @@
 # retina-vessel-density (CLI tool)
 
-A small, reproducible Python package for measuring vessel-positive pixels in
-ten concentric zones centered on an annotated optic-nerve location. Images,
-group labels, and annotation geometry are provided explicitly; no condition is
-inferred from a filename.
+This Python package measures isolectin B4-positive pixels in ten concentric
+zones centered on an annotated optic-nerve location. Images, group labels, and
+annotation geometry are provided explicitly; no condition is inferred from a
+filename.
 
 [← Back to repository overview](../README.md)
 
