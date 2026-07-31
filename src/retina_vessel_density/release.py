@@ -21,6 +21,7 @@ PROHIBITED_PARTS = {
     ".venv",
     ".local_release",
 }
+REPOSITORY_METADATA_PARTS = {".git"}
 GENERATED_PARTS = {".pytest_cache", "__pycache__", "build", "dist"}
 SENSITIVE_TOKEN_HASHES = {
     "6183842e9dfc52f4347dc185a133b872b1a29104990d2c9f2bb6b40f01ad6945",
@@ -102,9 +103,10 @@ def audit_tree(
     findings: list[Finding] = []
     for path in sorted(base.rglob("*")):
         relative = _safe_relative(path, base)
-        if ignore_repository_metadata and ".git" in {
-            part.casefold() for part in PurePosixPath(relative).parts
-        }:
+        if ignore_repository_metadata and any(
+            part.casefold() in REPOSITORY_METADATA_PARTS
+            for part in PurePosixPath(relative).parts
+        ):
             continue
         if any(part.casefold() in GENERATED_PARTS for part in PurePosixPath(relative).parts):
             continue
@@ -163,7 +165,7 @@ def build_public_archive(root: Path | str, output: Path | str) -> Path:
     destination = Path(output).resolve()
     if destination == base or base in destination.parents:
         raise ValueError("Archive output must be outside the public tree")
-    findings = audit_tree(base)
+    findings = audit_tree(base, ignore_repository_metadata=True)
     if findings:
         raise ValueError(f"Public tree audit failed with {len(findings)} finding(s)")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -173,7 +175,7 @@ def build_public_archive(root: Path | str, output: Path | str) -> Path:
             for item in base.rglob("*")
             if item.is_file()
             and not any(
-                part.casefold() in GENERATED_PARTS
+                part.casefold() in (GENERATED_PARTS | REPOSITORY_METADATA_PARTS)
                 for part in PurePosixPath(_safe_relative(item, base)).parts
             )
         )

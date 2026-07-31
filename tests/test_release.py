@@ -86,3 +86,18 @@ def test_clean_tree_builds_deterministic_audited_archive(tmp_path):
     assert audit_archive(output_one) == []
     with zipfile.ZipFile(output_one) as handle:
         assert handle.namelist() == ["README.md"]
+
+
+def test_archive_builder_excludes_repository_metadata(tmp_path):
+    root = tmp_path / "public"
+    root.mkdir()
+    (root / "README.md").write_text("Generic image-analysis example.\n", encoding="utf-8")
+    (root / ".git").mkdir()
+    (root / ".git" / "config").write_text("local", encoding="utf-8")
+    output = tmp_path / "public.zip"
+
+    build_public_archive(root, output)
+
+    assert audit_archive(output) == []
+    with zipfile.ZipFile(output) as handle:
+        assert handle.namelist() == ["README.md"]
