@@ -15,7 +15,7 @@ ib4-mask nuclei-run-local --manifest synthetic_run/manifest.json --workers 2
 ib4-mask nuclei-bundle-check synthetic_run/final/endothelial_nuclei
 ```
 
-For cluster execution, see `hpc/` and `containers/`. For the complete Japanese transfer and operation guide, see [README_ja.md](README_ja.md). A publication-ready starting point is in [docs/methods_template.md](docs/methods_template.md).
+For cluster execution, see `hpc/` and `containers/`. For the complete Japanese transfer and operation guide, see [README_ja.md](README_ja.md).
 
 ## Browser 2D IB4-union FOXO1 quantification
 

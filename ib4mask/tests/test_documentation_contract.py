@@ -9,7 +9,6 @@ JA = ROOT / "docs" / "ja"
 REQUIRED = [
     ROOT / "README.md",
     ROOT / "README_ja.md",
-    ROOT / "docs" / "methods_template.md",
     *(JA / name for name in (
         "00_概要.md",
         "01_GitHubからのインストール.md",
@@ -53,16 +52,6 @@ def test_japanese_transfer_guide_is_complete_and_private_path_free():
     assert "${PROJECT_ROOT}" in text and "$ProjectRoot" in text
     assert not re.search(r"[A-Za-z]:\\", text)
     assert not re.search(r"/data/[A-Za-z0-9._-]+", text)
-
-
-def test_methods_records_reproducibility_and_identity_limitations():
-    text = (ROOT / "docs" / "methods_template.md").read_text(encoding="utf-8").lower()
-    for term in (
-        "three-component", "middle and right", "topology-aware", "tiled watershed",
-        "adjacent z", "foxo1-independent", "software version", "configuration hash",
-        "container hash", "human review", "ml", "endothelial identity",
-    ):
-        assert term in text
 
 
 def test_slurm_guides_document_safe_monitoring_and_resume():
