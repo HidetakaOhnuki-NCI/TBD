@@ -61,6 +61,8 @@ nucleus-candidate preparation.
 See [docs/portable_app.md](docs/portable_app.md) for download links, setup,
 the full pipeline, and how to read the output tables.
 
+![Pixel-level FOXO1 FDR map and intensity thresholds](docs/images/tool2_foxo1_fdr.png)
+
 ## Repository layout
 
 ```text
