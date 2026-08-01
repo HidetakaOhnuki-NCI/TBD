@@ -1,6 +1,6 @@
 # 09 論文Methodsと引用方法
 
-[英語Methods template](../methods_template.md)を複製し、角括弧を実測値に置換します。最低限、次を記録します。
+論文で解析方法を報告する場合は、最低限、次を記録します。
 
 - software version、commit、wheel SHA-256
 - configuration hash、manifest hash、入力checksum
