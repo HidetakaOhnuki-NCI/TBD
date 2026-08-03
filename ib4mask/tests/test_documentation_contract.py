@@ -22,24 +22,26 @@ ENGLISH_GUIDES = (
     "11_foxo1_rolling_ball_gmm_quantification.md",
     "13_windows_portable.md",
 )
+JAPANESE_GUIDES = (
+    "00_概要.md",
+    "01_GitHubからのインストール.md",
+    "02_合成データでの動作確認.md",
+    "03_Biowulfへ移動するファイル.md",
+    "04_Slurmジョブ投入.md",
+    "05_進捗確認と失敗ジョブ再実行.md",
+    "06_結果をWindowsへ戻す.md",
+    "07_Browserで核候補を確認.md",
+    "08_FOXO1定量.md",
+    "09_論文Methodsと引用方法.md",
+    "10_トラブルシューティング.md",
+    "11_FOXO1_RollingBall_GMM定量.md",
+    "13_Windows_Portable版.md",
+)
 REQUIRED = [
     ROOT / "README.md",
     ROOT / "README_ja.md",
     *(EN / name for name in ENGLISH_GUIDES),
-    *(JA / name for name in (
-        "00_概要.md",
-        "01_GitHubからのインストール.md",
-        "02_合成データでの動作確認.md",
-        "03_Biowulfへ移動するファイル.md",
-        "04_Slurmジョブ投入.md",
-        "05_進捗確認と失敗ジョブ再実行.md",
-        "06_結果をWindowsへ戻す.md",
-        "07_Browserで核候補を確認.md",
-        "08_FOXO1定量.md",
-        "09_論文Methodsと引用方法.md",
-        "10_トラブルシューティング.md",
-        "11_FOXO1_RollingBall_GMM定量.md",
-    )),
+    *(JA / name for name in JAPANESE_GUIDES),
 ]
 
 
@@ -74,6 +76,19 @@ def test_english_documentation_is_linked_and_contains_no_japanese_text():
         assert f"docs/en/{name}" in readme
         text = (EN / name).read_text(encoding="utf-8")
         assert not re.search(r"[ぁ-んァ-ヶ一-龠]", text)
+
+
+def test_language_navigation_identifies_english_as_authoritative():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    japanese_readme = (ROOT / "README_ja.md").read_text(encoding="utf-8")
+    assert "English documentation is authoritative" in readme
+    assert "Japanese translation" in readme
+    assert "English documentation (authoritative)" in japanese_readme
+    assert "docs/ja/13_Windows_Portable版.md" in japanese_readme
+
+    for english_name, japanese_name in zip(ENGLISH_GUIDES, JAPANESE_GUIDES, strict=True):
+        japanese_text = (JA / japanese_name).read_text(encoding="utf-8")
+        assert f"(../en/{english_name})" in japanese_text
 
 
 def test_documented_cli_commands_are_real():

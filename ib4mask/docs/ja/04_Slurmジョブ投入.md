@@ -1,5 +1,7 @@
 # 04 Slurmジョブ投入
 
+> [英語正式版 / English version (authoritative)](../en/04_submit_slurm_jobs.md)
+
 まずlogin nodeで計画だけを作ります。画像処理はまだ始まりません。
 
 ```bash

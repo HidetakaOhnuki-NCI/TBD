@@ -1,5 +1,7 @@
 # 01 GitHubからのインストール
 
+> [英語正式版 / English version (authoritative)](../en/01_installation_from_github.md)
+
 公開URL確定後、release sourceまたはwheelを取得します。論文解析ではcommit、version、wheel SHA-256を記録してください。
 
 ## Windows

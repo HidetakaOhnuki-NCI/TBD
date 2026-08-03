@@ -1,5 +1,7 @@
 # Windows Portable版
 
+> [英語正式版 / English version (authoritative)](../en/13_windows_portable.md)
+
 ## 成果物
 
 Portable版は、PythonをインストールしていないWindows x64 PCでIB4/FOXO1 Browserを起動するためのZIPパッケージです。Git、`.venv`、固定ドライブ文字には依存しません。

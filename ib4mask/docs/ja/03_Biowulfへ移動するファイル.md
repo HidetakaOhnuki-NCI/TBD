@@ -1,5 +1,7 @@
 # 03 Biowulfへ移動するファイル
 
+> [英語正式版 / English version (authoritative)](../en/03_files_to_transfer_to_biowulf.md)
+
 `${PROJECT_ROOT}`はLinux側の作業directory、`$ProjectRoot`はWindows側で今回の転送用に作るstaging directoryです。個人名や固定絶対pathはコマンドへ埋め込まないでください。
 
 ## 必要なファイル
