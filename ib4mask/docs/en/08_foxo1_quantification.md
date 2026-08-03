@@ -1,4 +1,4 @@
-# 08 FOXO1 Quantification
+# 08 FOXO1 quantification
 
 Two FOXO1-quantification workflows are available for different purposes.
 

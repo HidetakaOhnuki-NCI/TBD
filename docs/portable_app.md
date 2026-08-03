@@ -125,12 +125,13 @@ Get-FileHash -Algorithm SHA256 .\IB4_FOXO1_Portable_Windows_x64_<timestamp>.zip
 The ZIP itself is a build artifact and is not committed to version control —
 only its source (`ib4mask/`) lives in this repository. See
 `ib4mask/docs/ja/13_Windows_Portable版.md` and
-`ib4mask/scripts/build_windows_portable.py` for how it is assembled.
+[`ib4mask/docs/en/13_windows_portable.md`](../ib4mask/docs/en/13_windows_portable.md)
+and `ib4mask/scripts/build_windows_portable.py` describe how it is assembled.
 
 ## Requirements
 
 - **Portable build:** Windows x64, CPU-only (no CUDA/GPU packages bundled),
-  no dependency on Git, Codex, or a fixed drive letter.
+  with no installed Python or Git required and no fixed drive-letter dependency.
 - **Source checkout:** Python 3.11 or 3.12.
 
   ```bash

@@ -2,18 +2,18 @@
 
 ## 成果物
 
-Portable版は、PythonをインストールしていないWindows x64 PCでIB4/FOXO1 Browserを起動するためのZIPパッケージです。Git、Codex、`.venv`、固定ドライブ文字には依存しません。
+Portable版は、PythonをインストールしていないWindows x64 PCでIB4/FOXO1 Browserを起動するためのZIPパッケージです。Git、`.venv`、固定ドライブ文字には依存しません。
 
 ```text
-IB4_FOXO1_Portable_Windows_x64_20260721_140347.zip
+IB4_FOXO1_Portable_Windows_x64_<timestamp>.zip
 ```
 
 ZIPを、入力画像を置く`TIFF`フォルダーと同じ親ディレクトリへ展開します。USBがD:、F:、G:のいずれになっても構いません。
 
 ```text
-<USB root>/For FOXO1 quantification in retina with without CC-90009/
+<USB root>/<PROJECT_NAME>/
   TIFF/
-  IB4_FOXO1_Portable_Windows_x64_20260721_140347/
+  IB4_FOXO1_Portable_Windows_x64_<timestamp>/
 ```
 
 ## 起動
@@ -26,7 +26,7 @@ Project: ./local_project
 Port:    8765
 ```
 
-`local_project`は空フォルダーとして同梱されています。初回起動時に`project.json`などがこのフォルダー内へ作成され、2回目以降も同じプロジェクトを再利用します。画像データや自宅で作成した約76.8 GBの解析結果はPortable ZIPには含まれません。
+`local_project`は空フォルダーとして同梱されています。初回起動時に`project.json`などがこのフォルダー内へ作成され、2回目以降も同じプロジェクトを再利用します。入力画像と既存の解析結果はPortable ZIPには含まれません。
 
 異なるプロジェクトを使用する場合はPowerShellから上書きできます。
 
@@ -48,7 +48,7 @@ ZIP自体のSHA-256は配布時に別途記録します。展開後の各ファ�
 PowerShellでZIPを確認する例：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 ".\IB4_FOXO1_Portable_Windows_x64_20260721_140347.zip"
+Get-FileHash -Algorithm SHA256 ".\IB4_FOXO1_Portable_Windows_x64_<timestamp>.zip"
 ```
 
 ## 対応範囲

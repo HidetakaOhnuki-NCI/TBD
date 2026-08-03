@@ -1,4 +1,4 @@
-# 06 Return Results to Windows
+# 06 Return results to Windows
 
 Run the following checks on the HPC system.
 

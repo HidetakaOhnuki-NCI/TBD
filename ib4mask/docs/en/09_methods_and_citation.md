@@ -1,4 +1,4 @@
-# 09 Methods and Citation
+# 09 Methods and citation
 
 When reporting the analysis method in a manuscript, record at least the following:
 

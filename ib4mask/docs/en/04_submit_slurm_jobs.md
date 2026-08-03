@@ -1,4 +1,4 @@
-# 04 Submit Slurm Jobs
+# 04 Submit Slurm jobs
 
 First, create only the plan on the login node. Image processing has not started at this point.
 

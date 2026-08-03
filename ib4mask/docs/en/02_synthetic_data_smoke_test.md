@@ -1,4 +1,4 @@
-# 02 Smoke Test with Synthetic Data
+# 02 Smoke test with synthetic data
 
 Before transferring real data, verify the complete workflow with a small, non-biological synthetic dataset.
 

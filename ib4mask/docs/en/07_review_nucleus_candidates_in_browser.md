@@ -1,4 +1,4 @@
-# 07 Review Nucleus Candidates in the Browser
+# 07 Review nucleus candidates in the Browser
 
 After placing the completed bundle in the project, launch the Browser.
 

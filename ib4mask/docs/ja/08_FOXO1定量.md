@@ -4,7 +4,7 @@ FOXO1定量には、目的の異なる2つのworkflowがあります。
 
 ## A. 推奨: Browserで行う2D IB4領域内のFOXO1定量
 
-核候補、DAPI、ML modelを使わず、平滑化したIB4陽性領域全体のFOXO1を解析します。BrowserでIB4解析完了後、次を押します。
+核候補、DAPI、MLモデルを使わず、平滑化したIB4陽性領域全体のFOXO1を解析します。BrowserでIB4解析を完了した後、次を選択します。
 
 ```text
 Generate 2D IB4 union and quantify FOXO1
@@ -24,7 +24,7 @@ Generate 2D IB4 union and quantify FOXO1
 
 ## B. 核・細胞質を分ける従来のFOXO1定量
 
-承認済み核候補modelを用いる場合は次を実行します。
+承認済みの核候補モデルを用いる場合は、次を実行します。
 
 ```bash
 ib4-mask foxo1-quantify "${PROJECT_ROOT}/IB4_manual_project" \
@@ -32,4 +32,4 @@ ib4-mask foxo1-quantify "${PROJECT_ROOT}/IB4_manual_project" \
   --metadata "${PROJECT_ROOT}/metadata"
 ```
 
-こちらはDAPI由来の採用核と承認済みmodelを使い、核、推定細胞質、combined領域を分けます。Browserの2D IB4 union解析とは別の出力・解釈です。
+このワークフローでは、DAPI由来の採用核と承認済みモデルを使い、核、推定細胞質、結合領域を分けます。出力と解釈は、Browserの2D IB4 union解析とは異なります。
