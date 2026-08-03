@@ -96,11 +96,6 @@ if (-not (Test-Path -LiteralPath $InputDir)) {
     Write-Host "Copy your multi-channel TIFF z-stack images into that folder, then"
     Write-Host "double-click launch_browser.cmd again to start the browser UI."
     Write-Host ""
-    Write-Host "[JA] 入力画像フォルダーが見つからなかったため、以下の場所に作成しました:"
-    Write-Host "  $InputDir"
-    Write-Host "[JA] このフォルダーに解析したいTIFF画像をコピーしてから、"
-    Write-Host "[JA] もう一度 launch_browser.cmd をダブルクリックしてください。"
-    Write-Host ""
     exit 1
 }
 
@@ -264,18 +259,18 @@ def _copy_application(source: Path, destination: Path) -> None:
 
 
 def _portable_readme() -> str:
-    return """# IB4/FOXO1 Windows Portable版
+    return """# IB4/FOXO1 Windows portable package
 
-`launch_browser.cmd` をダブルクリックして起動します。USBのドライブ文字は固定されていません。
+Double-click `launch_browser.cmd` to start the application. The package does not depend on a fixed USB drive letter.
 
-既定のデータ位置は `portable_config.json` に、Portableフォルダーからの相対パスで保存されています。
-別の場所を使用する場合はPowerShellから次のように上書きできます。
+Default data locations are stored in `portable_config.json` as paths relative to the portable package.
+To use different locations, override them from PowerShell:
 
 ```powershell
 .\\launch_browser.ps1 -InputDir <path-to-your-TIFF-folder> -ProjectDir <path-to-your-project-folder> -Port 8765
 ```
 
-対応環境: Windows x64。Python、Git、Codexの別途インストールは不要です。
+Supported platform: Windows x64. No separate Python or Git installation is required.
 """
 
 
@@ -339,7 +334,7 @@ def build_portable_package(options: BuildOptions) -> Path:
             port=options.port,
         )
         write_version(staging / "VERSION.json", version=options.version, commit=options.commit)
-        (staging / "README_portable_ja.md").write_text(_portable_readme(), encoding="utf-8")
+        (staging / "README_portable.md").write_text(_portable_readme(), encoding="utf-8")
         if options.smoke_test:
             _run_smoke_test(staging)
         write_checksums(staging, staging / "checksums.sha256")

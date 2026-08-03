@@ -27,6 +27,13 @@ REQUIRED = [
 ]
 
 
+def _contains_japanese_script(text: str) -> bool:
+    return any(
+        0x3040 <= ord(character) <= 0x30FF or 0x4E00 <= ord(character) <= 0x9FFF
+        for character in text
+    )
+
+
 def test_all_required_documentation_exists():
     assert not [str(path.relative_to(ROOT)) for path in REQUIRED if not path.is_file()]
 
@@ -45,7 +52,6 @@ def test_public_documentation_excludes_internal_working_context():
         "separately authorized publication",
         "the user should inspect",
         "original development environment",
-        "自宅で作成した",
         "76.8 gb",
         "for foxo1 quantification in retina with without cc-90009",
     ):
@@ -58,7 +64,7 @@ def test_english_documentation_is_linked_and_contains_no_japanese_text():
     for name in ENGLISH_GUIDES:
         assert f"docs/en/{name}" in readme
         text = (EN / name).read_text(encoding="utf-8")
-        assert not re.search(r"[ぁ-んァ-ヶ一-龠]", text)
+        assert not _contains_japanese_script(text)
 
 
 def test_documentation_has_no_japanese_translation_links_or_files():
