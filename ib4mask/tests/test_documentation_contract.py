@@ -5,7 +5,6 @@ from ib4mask.cli import build_manual_parser
 
 
 ROOT = Path(__file__).resolve().parents[1]
-JA = ROOT / "docs" / "ja"
 EN = ROOT / "docs" / "en"
 ENGLISH_GUIDES = (
     "00_overview.md",
@@ -22,26 +21,9 @@ ENGLISH_GUIDES = (
     "11_foxo1_rolling_ball_gmm_quantification.md",
     "13_windows_portable.md",
 )
-JAPANESE_GUIDES = (
-    "00_概要.md",
-    "01_GitHubからのインストール.md",
-    "02_合成データでの動作確認.md",
-    "03_Biowulfへ移動するファイル.md",
-    "04_Slurmジョブ投入.md",
-    "05_進捗確認と失敗ジョブ再実行.md",
-    "06_結果をWindowsへ戻す.md",
-    "07_Browserで核候補を確認.md",
-    "08_FOXO1定量.md",
-    "09_論文Methodsと引用方法.md",
-    "10_トラブルシューティング.md",
-    "11_FOXO1_RollingBall_GMM定量.md",
-    "13_Windows_Portable版.md",
-)
 REQUIRED = [
     ROOT / "README.md",
-    ROOT / "README_ja.md",
     *(EN / name for name in ENGLISH_GUIDES),
-    *(JA / name for name in JAPANESE_GUIDES),
 ]
 
 
@@ -79,17 +61,16 @@ def test_english_documentation_is_linked_and_contains_no_japanese_text():
         assert not re.search(r"[ぁ-んァ-ヶ一-龠]", text)
 
 
-def test_language_navigation_identifies_english_as_authoritative():
+def test_documentation_has_no_japanese_translation_links_or_files():
+    repository_root = ROOT.parent
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    japanese_readme = (ROOT / "README_ja.md").read_text(encoding="utf-8")
-    assert "English documentation is authoritative" in readme
-    assert "Japanese translation" in readme
-    assert "English documentation (authoritative)" in japanese_readme
-    assert "docs/ja/13_Windows_Portable版.md" in japanese_readme
-
-    for english_name, japanese_name in zip(ENGLISH_GUIDES, JAPANESE_GUIDES, strict=True):
-        japanese_text = (JA / japanese_name).read_text(encoding="utf-8")
-        assert f"(../en/{english_name})" in japanese_text
+    toolkit_guide = (repository_root / "docs" / "portable_app.md").read_text(encoding="utf-8")
+    assert "Japanese translation" not in readme
+    assert "README_ja" not in readme
+    assert "README_ja" not in toolkit_guide
+    assert "docs/ja" not in toolkit_guide
+    assert not (ROOT / "README_ja.md").exists()
+    assert not (ROOT / "docs" / "ja").exists()
 
 
 def test_documented_cli_commands_are_real():
@@ -104,12 +85,12 @@ def test_documented_cli_commands_are_real():
     assert documented <= set(commands)
 
 
-def test_japanese_transfer_guide_is_complete_and_private_path_free():
-    text = (JA / "03_Biowulfへ移動するファイル.md").read_text(encoding="utf-8")
+def test_english_transfer_guide_is_complete_and_private_path_free():
+    text = (EN / "03_files_to_transfer_to_biowulf.md").read_text(encoding="utf-8")
     for term in (
-        "必要", "移動しない", "ch00", "ch01", "ch02", "metadata", "annotations",
+        "Required files", "Files not to transfer", "ch00", "ch01", "ch02", "metadata", "annotations",
         "IB4", "GMM", "Globus", "checksum", "final/endothelial_nuclei",
-        "overlay", "preview", "histogram", ".work", "logs",
+        "Overlay", "preview", "histogram", ".work", "logs",
     ):
         assert term in text
     assert "${PROJECT_ROOT}" in text and "$ProjectRoot" in text
@@ -118,18 +99,18 @@ def test_japanese_transfer_guide_is_complete_and_private_path_free():
 
 
 def test_slurm_guides_document_safe_monitoring_and_resume():
-    text = "\n".join((JA / name).read_text(encoding="utf-8") for name in (
-        "04_Slurmジョブ投入.md", "05_進捗確認と失敗ジョブ再実行.md"
+    text = "\n".join((EN / name).read_text(encoding="utf-8") for name in (
+        "04_submit_slurm_jobs.md", "05_monitor_progress_and_rerun_failed_jobs.md"
     ))
     for term in ("afterany", "squeue", "120", "OOM", "walltime", "index"):
         assert term in text
 
 
-def test_japanese_rolling_ball_documentation_has_required_scientific_contract():
-    text = (JA / "11_FOXO1_RollingBall_GMM定量.md").read_text(encoding="utf-8")
+def test_english_rolling_ball_documentation_has_required_scientific_contract():
+    text = (EN / "11_foxo1_rolling_ball_gmm_quantification.md").read_text(encoding="utf-8")
     for term in (
         "100 µm", "Sternberg", "scikit-image", "cuCIM", "GaussianMixture",
-        "middle", "strong", "FOXO1陽性面積", "合計輝度", "最大値投影",
+        "middle", "strong", "FOXO1-positive area", "total intensity", "maximum-intensity projection",
         "CPU", "RAM", "GPU", "fallback", "foxo1_rolling_ball_gmm_quantification",
     ):
         assert term in text

@@ -78,7 +78,7 @@ TBD/
 │   ├── src/ib4mask/           # Flask-based browser UI + analysis pipeline
 │   ├── tests/, docs/, examples/, scripts/
 │   ├── containers/, hpc/      # optional Slurm/Apptainer nucleus-prep support
-│   └── README.md, README_ja.md, LICENSE, CITATION.cff
+│   └── README.md, LICENSE, CITATION.cff
 ├── tools/                     # offline public-release audit scripts (CLI tool)
 └── tests/                     # CLI package tests
 ```
