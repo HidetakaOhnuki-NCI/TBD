@@ -6,9 +6,26 @@ from ib4mask.cli import build_manual_parser
 
 ROOT = Path(__file__).resolve().parents[1]
 JA = ROOT / "docs" / "ja"
+EN = ROOT / "docs" / "en"
+ENGLISH_GUIDES = (
+    "00_overview.md",
+    "01_installation_from_github.md",
+    "02_synthetic_data_smoke_test.md",
+    "03_files_to_transfer_to_biowulf.md",
+    "04_submit_slurm_jobs.md",
+    "05_monitor_progress_and_rerun_failed_jobs.md",
+    "06_return_results_to_windows.md",
+    "07_review_nucleus_candidates_in_browser.md",
+    "08_foxo1_quantification.md",
+    "09_methods_and_citation.md",
+    "10_troubleshooting.md",
+    "11_foxo1_rolling_ball_gmm_quantification.md",
+    "13_windows_portable.md",
+)
 REQUIRED = [
     ROOT / "README.md",
     ROOT / "README_ja.md",
+    *(EN / name for name in ENGLISH_GUIDES),
     *(JA / name for name in (
         "00_概要.md",
         "01_GitHubからのインストール.md",
@@ -28,6 +45,14 @@ REQUIRED = [
 
 def test_all_required_documentation_exists():
     assert not [str(path.relative_to(ROOT)) for path in REQUIRED if not path.is_file()]
+
+
+def test_english_documentation_is_linked_and_contains_no_japanese_text():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name in ENGLISH_GUIDES:
+        assert f"docs/en/{name}" in readme
+        text = (EN / name).read_text(encoding="utf-8")
+        assert not re.search(r"[ぁ-んァ-ヶ一-龠]", text)
 
 
 def test_documented_cli_commands_are_real():
