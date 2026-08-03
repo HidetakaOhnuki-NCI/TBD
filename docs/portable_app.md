@@ -13,10 +13,9 @@ local browser UI.
 
 Source lives in this repository under [`ib4mask/`](../ib4mask). The package's
 [`ib4mask/README.md`](../ib4mask/README.md) and English guides are the
-authoritative references. A [Japanese translation](../ib4mask/README_ja.md)
-is also available. This page summarizes how the package fits into the toolkit
-and how to get started from either the Windows portable build or a source
-checkout.
+authoritative references. This page summarizes how the package fits into the
+toolkit and how to get started from either the Windows portable build or a
+source checkout.
 
 ## Two ways to run it
 
@@ -124,9 +123,8 @@ Get-FileHash -Algorithm SHA256 .\IB4_FOXO1_Portable_Windows_x64_<timestamp>.zip
 
 The ZIP itself is a build artifact and is not committed to version control —
 only its source (`ib4mask/`) lives in this repository. See
-`ib4mask/docs/ja/13_Windows_Portable版.md` and
 [`ib4mask/docs/en/13_windows_portable.md`](../ib4mask/docs/en/13_windows_portable.md)
-and `ib4mask/scripts/build_windows_portable.py` describe how it is assembled.
+and `ib4mask/scripts/build_windows_portable.py` for assembly instructions.
 
 ## Requirements
 
