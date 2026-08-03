@@ -50,7 +50,7 @@ The Retina output and aggregate output both reached `complete`; checksum validat
 - The two-panel histogram showed three ordered GMM components and the middle–strong boundary at the reported threshold.
 - The QC overlay covered the full annotated Retina and displayed both the smoothed 2D IB4 territory and thresholded FOXO1-positive pixels.
 - FOXO1-positive pixels were spatially heterogeneous across this Retina. This is visible data behavior, not a software acceptance failure, and must be assessed across the experimental groups.
-- Each of the three IB4 planes carried smoothing QC reasons: maximum outward displacement, maximum area gain, and removal of multiple enclosed holes. The user should inspect the IB4 union before treating the FOXO1 result as biologically accepted.
+- Each of the three IB4 planes carried smoothing QC reasons: maximum outward displacement, maximum area gain, and removal of multiple enclosed holes. Biological acceptance requires inspection of the IB4 union.
 - No CUDA-capable GPU was available, so GPU equivalence was tested with controlled backends but not accepted on physical CUDA hardware in this run.
 - Real inputs contained three Z planes. The 1-Z and 5-Z contracts were therefore verified synthetically; input planes were not duplicated and presented as biological data.
 

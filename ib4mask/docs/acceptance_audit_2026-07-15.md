@@ -31,16 +31,16 @@ Local audit evidence through: `2faaaf4`
 - Public release scan after artifact build: zero findings.
 - Artifact-content regression verifies that credentials inside a wheel are detected; this was added in `2faaaf4` after the initial audit draft.
 
-## External host blocker
+## External host verification status
 
-Biowulf authentication succeeded, but the non-interactive login shell exited while automatically loading `rapids-singlecell/0.10.4`, which is prohibited on the login node. The remote command therefore stopped before extraction or `sbatch`; no compute job was submitted. Per the access rule, no alternative login method or retry was attempted.
+At the time of this audit, the non-interactive Biowulf login shell exited while automatically loading `rapids-singlecell/0.10.4`, which is prohibited on the login node. The verification workflow stopped before extraction or `sbatch`, and no compute job was submitted. Criteria 1 and 6 therefore remained partial for this audit snapshot.
 
-After the shell-startup module issue is corrected by the user, submit `hpc/biowulf/verify_release_job.sh` from the staged source. The job performs Linux `bash -n`, loads Apptainer on a compute node, uses the approved remote builder, runs `%test`, executes the synthetic workflow, and prints the SIF SHA-256. The remote builder also requires a previously configured user token. Until fresh output exists, criteria 1 and 6 and the overall specification remain not fully implemented.
+To complete external-host verification, remove the prohibited module from non-interactive shell startup, then submit `hpc/biowulf/verify_release_job.sh` from the staged source. The job performs Linux `bash -n`, loads Apptainer on a compute node, uses the approved remote builder, runs `%test`, executes the synthetic workflow, and prints the SIF SHA-256. The remote builder requires a configured access token.
 
-## Publication blockers (not software failures)
+## Release prerequisites at the audit date
 
-- Institutional/collaborator approval of BSD-3-Clause.
-- Confirmation or correction of author and copyright metadata.
-- Correction of the repository Git author email and an explicitly approved history rewrite: existing commits contain a malformed API-error string as the email address. No history rewrite has been performed.
-- Approved GitHub URL and release version.
-- Optional Zenodo DOI after separately authorized publication.
+- Confirm institutional and collaborator approval of the selected license.
+- Confirm author and copyright metadata.
+- Validate Git author email metadata before publication.
+- Publish an approved GitHub URL and release version.
+- Optionally archive the release with a Zenodo DOI.

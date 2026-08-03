@@ -49,7 +49,7 @@ The independent `<project>/foxo1_mip_fdr_quantification/foxo1_quadrant_summary.c
 
 ## Windows portable package
 
-The reproducible builder `scripts/build_windows_portable.py` assembles a Windows x64 folder distribution containing Python 3.12, required CPU binary dependencies, the current Browser application, relative-path launchers, provenance, and SHA-256 checksums. The generated distribution is kept outside Git and does not require an installed Python, Git, Codex, or a fixed USB drive letter. See [Windows Portable Package](docs/en/13_windows_portable.md) for extraction, launch, project override, and integrity instructions.
+The reproducible builder `scripts/build_windows_portable.py` assembles a Windows x64 folder distribution containing Python 3.12, required CPU binary dependencies, the current Browser application, relative-path launchers, provenance, and SHA-256 checksums. The generated distribution is kept outside Git and does not require an installed Python or Git, or a fixed USB drive letter. See [Windows portable package](docs/en/13_windows_portable.md) for extraction, launch, project override, and integrity instructions.
 
 ## Reproducibility boundary
 

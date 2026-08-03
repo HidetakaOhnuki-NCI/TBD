@@ -47,6 +47,27 @@ def test_all_required_documentation_exists():
     assert not [str(path.relative_to(ROOT)) for path in REQUIRED if not path.is_file()]
 
 
+def test_public_documentation_excludes_internal_working_context():
+    repository_root = ROOT.parent
+    text = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in repository_root.rglob("*.md")
+        if ".git" not in path.parts
+    ).casefold()
+    for phrase in (
+        "codex",
+        "corrected by the user",
+        "explicitly approved history rewrite",
+        "separately authorized publication",
+        "the user should inspect",
+        "original development environment",
+        "自宅で作成した",
+        "76.8 gb",
+        "for foxo1 quantification in retina with without cc-90009",
+    ):
+        assert phrase not in text
+
+
 def test_english_documentation_is_linked_and_contains_no_japanese_text():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for name in ENGLISH_GUIDES:

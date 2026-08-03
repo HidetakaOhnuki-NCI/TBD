@@ -1,4 +1,4 @@
-# 03 Files to Transfer to Biowulf
+# 03 Files to transfer to Biowulf
 
 `${PROJECT_ROOT}` is the working directory on Linux. `$ProjectRoot` is the staging directory created on Windows for this transfer. Do not embed personal names or fixed absolute paths in commands.
 

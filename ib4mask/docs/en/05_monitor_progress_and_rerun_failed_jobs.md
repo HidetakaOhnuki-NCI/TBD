@@ -1,4 +1,4 @@
-# 05 Monitor Progress and Rerun Failed Jobs
+# 05 Monitor progress and rerun failed jobs
 
 ## Monitor progress
 

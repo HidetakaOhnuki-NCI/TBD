@@ -1,4 +1,4 @@
-# 11 FOXO1 Rolling-Ball and GMM Quantification
+# 11 FOXO1 rolling-ball and GMM quantification
 
 ## Purpose
 

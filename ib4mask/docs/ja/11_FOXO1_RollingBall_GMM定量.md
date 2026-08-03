@@ -2,9 +2,9 @@
 
 ## 目的
 
-この工程は、各Retinaの平滑化した2D IB4陽性領域内で、局所背景を補正したFOXO1シグナルを定量します。主指標は **FOXO1陽性面積** と **FOXO1陽性pixelの合計輝度** です。核候補、DAPI、active-learning modelは使わず、核内・細胞質を分離しません。
+この工程は、各Retinaの平滑化した2D IB4陽性領域内で、局所背景を補正したFOXO1シグナルを定量します。主指標は **FOXO1陽性面積** と **FOXO1陽性ピクセルの合計輝度** です。核候補、DAPI、active learningモデルは使わず、核内・細胞質を分離しません。
 
-Browserの `Generate 2D IB4 union and quantify FOXO1` を押すと実行されます。既存のannotations、保存済みIB4 GMM、IB4 mask、および旧出力`foxo1_ib4_union_quantification`は変更しません。
+Browserの **Generate 2D IB4 union and quantify FOXO1** を選択すると実行されます。既存のアノテーション、保存済みIB4 GMM、IB4マスク、および旧出力`foxo1_ib4_union_quantification`は変更しません。
 
 ## 解析の順序
 
@@ -89,7 +89,7 @@ BrowserではQC画像とGMM histogramをRetinaごとに開けます。QCのFOXO1
 
 ## Methods記載例
 
-FOXO1画像は各Z面について、Sternbergのrolling-ball法を実装したscikit-imageを用い、物理半径100 µmの局所背景面を推定した。各pixelは`max(I - B, 0)`として補正し、補正済みZ面の最大値投影を作成した。平滑化したZ別IB4陽性maskのlogical unionと全Z valid Retina ROIのintersection内にある補正FOXO1輝度を`log1p`変換し、Retinaごとに3成分Gaussian mixture modelで解析した。平均輝度順のmiddle成分とstrong成分の事後確率境界をFOXO1陽性閾値とし、閾値以上の面積および補正輝度の総和を定量した。software version、config hash、入力checksum、calibration、GMM parameter、実行backendを各RetinaのJSONに記録した。
+FOXO1画像の各Z面について、Sternbergのrolling-ball法を実装したscikit-imageを用い、物理半径100 µmの局所背景面を推定した。各ピクセルを`max(I - B, 0)`として補正し、補正済みZ面の最大値投影を作成した。平滑化したZ別IB4陽性マスクの論理和と、全Z面で有効なRetina ROIとの共通領域内にある補正FOXO1輝度を`log1p`変換し、Retinaごとに3成分Gaussian mixture modelで解析した。平均輝度順の`middle`成分と`strong`成分の事後確率境界をFOXO1陽性閾値とし、閾値以上の面積および補正輝度の総和を定量した。ソフトウェアバージョン、設定ハッシュ、入力チェックサム、較正値、GMMパラメーター、実行バックエンドを各RetinaのJSONに記録した。
 
 ## 引用
 
