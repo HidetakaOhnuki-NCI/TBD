@@ -11,11 +11,11 @@ ten concentric zones from clean RGBA images, `ib4mask` works directly from
 raw multi-channel TIFF z-stacks and drives most of its workflow through a
 local browser UI.
 
-Source lives in this repository under [`ib4mask/`](../ib4mask); its own
-[`ib4mask/README.md`](../ib4mask/README.md) and
-[`ib4mask/README_ja.md`](../ib4mask/README_ja.md) are the authoritative,
-detailed references. This page summarizes how it fits into the toolkit and
-how to get started from either the Windows portable build or a source
+Source lives in this repository under [`ib4mask/`](../ib4mask). The package's
+[`ib4mask/README.md`](../ib4mask/README.md) and English guides are the
+authoritative references. A [Japanese translation](../ib4mask/README_ja.md)
+is also available. This page summarizes how the package fits into the toolkit
+and how to get started from either the Windows portable build or a source
 checkout.
 
 ## Two ways to run it

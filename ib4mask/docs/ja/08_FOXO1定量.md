@@ -1,5 +1,7 @@
 # 08 FOXO1定量
 
+> [英語正式版 / English version (authoritative)](../en/08_foxo1_quantification.md)
+
 FOXO1定量には、目的の異なる2つのworkflowがあります。
 
 ## A. 推奨: Browserで行う2D IB4領域内のFOXO1定量

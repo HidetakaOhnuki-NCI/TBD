@@ -1,5 +1,7 @@
 # 11 FOXO1 Rolling-ball・GMM定量
 
+> [英語正式版 / English version (authoritative)](../en/11_foxo1_rolling_ball_gmm_quantification.md)
+
 ## 目的
 
 この工程は、各Retinaの平滑化した2D IB4陽性領域内で、局所背景を補正したFOXO1シグナルを定量します。主指標は **FOXO1陽性面積** と **FOXO1陽性ピクセルの合計輝度** です。核候補、DAPI、active learningモデルは使わず、核内・細胞質を分離しません。

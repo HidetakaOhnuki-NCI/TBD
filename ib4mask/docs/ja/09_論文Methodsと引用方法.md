@@ -1,5 +1,7 @@
 # 09 論文Methodsと引用方法
 
+> [英語正式版 / English version (authoritative)](../en/09_methods_and_citation.md)
+
 論文で解析方法を報告する場合は、最低限、次を記録します。
 
 - software version、commit、wheel SHA-256

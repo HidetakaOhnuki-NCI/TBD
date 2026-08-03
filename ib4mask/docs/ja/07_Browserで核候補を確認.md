@@ -1,5 +1,7 @@
 # 07 Browserで核候補を確認
 
+> [英語正式版 / English version (authoritative)](../en/07_review_nucleus_candidates_in_browser.md)
+
 完成したバンドルをプロジェクトへ配置した後、Browserを起動します。
 
 ```powershell

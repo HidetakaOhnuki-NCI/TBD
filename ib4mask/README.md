@@ -15,7 +15,7 @@ ib4-mask nuclei-run-local --manifest synthetic_run/manifest.json --workers 2
 ib4-mask nuclei-bundle-check synthetic_run/final/endothelial_nuclei
 ```
 
-For cluster execution, see `hpc/` and `containers/`. The complete English documentation is listed below. For the Japanese transfer and operation guide, see [README_ja.md](README_ja.md).
+For cluster execution, see `hpc/` and `containers/`. English documentation is authoritative, and the complete guide is listed below. For a Japanese translation, see [日本語版 / Japanese translation](README_ja.md).
 
 ## Documentation
 

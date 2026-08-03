@@ -1,5 +1,7 @@
 # 06 結果をWindowsへ戻す
 
+> [英語正式版 / English version (authoritative)](../en/06_return_results_to_windows.md)
+
 HPC側で次を確認します。
 
 ```bash
