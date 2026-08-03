@@ -627,7 +627,7 @@ def process_retina_union(
         if probability_path is not None:
             probability_path.unlink(missing_ok=True)
 
-    report("Publishing Retina result", 99, f"{inputs.retina_id}: atomically moving validated outputs into place")
+    report("Publishing Retina result", 99, f"{inputs.retina_id}: moving validated temporary outputs into their final location")
     final.parent.mkdir(parents=True, exist_ok=True)
     backup = root / ".work" / f"{inputs.retina_id}.previous"
     if backup.exists():

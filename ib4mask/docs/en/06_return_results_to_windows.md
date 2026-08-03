@@ -12,4 +12,4 @@ Return these two items to the Windows project with Globus:
 - The complete `run/final/endothelial_nuclei/` directory
 - `run/final/endothelial_nuclei.sha256`
 
-On Windows, confirm that the transfer task succeeded, verify the file count and total byte count, and compare checksums. Do not overwrite annotations in the existing Browser project. First receive the files into a separate directory; after validation, place them atomically in the designated project location. Do not begin review if the bundle is reported as `partial` or `incompatible`.
+On Windows, confirm that the transfer task succeeded, verify the file count and total byte count, and compare checksums. Do not overwrite annotations in the existing Browser project. First receive the files into a separate directory; after validation is complete, move the validated directory into the designated project location as the final result. Do not begin review if the bundle is reported as `partial` or `incompatible`.

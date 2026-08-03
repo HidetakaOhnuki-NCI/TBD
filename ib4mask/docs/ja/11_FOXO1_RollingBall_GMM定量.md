@@ -39,7 +39,7 @@ CPU referenceは`scikit-image`の`skimage.restoration.rolling_ball`を使用し�
 | `validate_gpu_backend` | 合成gradient・spot画像でCPUとの数値等価性を検査 |
 | `fit_foxo1_gmm` | Retina別3成分GMMとmiddle–strong境界を推定 |
 | `quantify_foxo1_positive` | FOXO1陽性面積と合計輝度などを計算 |
-| `run_foxo1_rolling_ball_project` | Retina単位の再開、原子的保存、checksum、集約CSVを管理 |
+| `run_foxo1_rolling_ball_project` | Retina単位の再開、一時保存した結果の検証と最終確定、チェックサム、集約CSVを管理 |
 
 CPU/RAM/GPUは実行時に自動検出します。CPU処理ではRetinaは逐次、Z層だけをprocess並列化します。利用可能RAMから`max(総RAMの25%, 4 GiB)`を予約し、full-resolution float画像と作業領域の見積りで同時worker数を制限します。
 

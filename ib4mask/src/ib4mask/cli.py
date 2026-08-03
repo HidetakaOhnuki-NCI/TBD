@@ -122,7 +122,7 @@ def build_manual_parser() -> argparse.ArgumentParser:
 
     worker = commands.add_parser(
         "nuclei-worker",
-        help="Run exactly one atomic, resumable nucleus task",
+        help="Run one resumable nucleus task, validate its temporary output, and finalize the result",
     )
     worker.add_argument("manifest", help="Portable nucleus manifest")
     worker.add_argument("--index", required=True, type=int, help="Manifest task index")
@@ -135,7 +135,7 @@ def build_manual_parser() -> argparse.ArgumentParser:
 
     finalize = commands.add_parser(
         "nuclei-finalize",
-        help="Validate every nucleus task and atomically create the review bundle",
+        help="Validate every nucleus task, then create the final review bundle from validated results",
     )
     finalize.add_argument("--manifest", required=True, help="Portable nucleus manifest")
     finalize.add_argument(
