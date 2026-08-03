@@ -37,7 +37,7 @@ The primary functions and their responsibilities are:
 | `validate_gpu_backend` | Tests numerical equivalence with the CPU implementation using synthetic gradient and spot images |
 | `fit_foxo1_gmm` | Estimates the per-Retina three-component GMM and middle–strong boundary |
 | `quantify_foxo1_positive` | Calculates FOXO1-positive area, total intensity, and related metrics |
-| `run_foxo1_rolling_ball_project` | Manages per-Retina resume behavior, atomic saves, checksums, and the aggregate CSV |
+| `run_foxo1_rolling_ball_project` | Manages per-Retina resume behavior, validates temporary results before moving them into their final locations, records checksums, and creates the aggregate CSV |
 
 CPU, RAM, and GPU resources are detected at runtime. During CPU processing, Retinas are processed sequentially and only Z planes are processed in parallel. The execution plan reserves `max(25% of total RAM, 4 GiB)` from the available RAM and limits concurrent workers based on estimates for full-resolution floating-point images and working memory.
 

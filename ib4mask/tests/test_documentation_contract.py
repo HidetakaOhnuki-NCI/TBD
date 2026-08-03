@@ -68,6 +68,7 @@ def test_public_documentation_excludes_internal_working_context():
         "for foxo1 quantification in retina with without cc-90009",
     ):
         assert phrase not in text
+    assert not re.search(r"\batomic(?:ally)?\b", text)
 
 
 def test_english_documentation_is_linked_and_contains_no_japanese_text():
@@ -93,6 +94,7 @@ def test_language_navigation_identifies_english_as_authoritative():
 
 def test_documented_cli_commands_are_real():
     parser = build_manual_parser()
+    assert not re.search(r"\batomic(?:ally)?\b", parser.format_help(), flags=re.IGNORECASE)
     commands = next(action for action in parser._actions if action.dest == "command").choices
     documented = set()
     for path in REQUIRED:

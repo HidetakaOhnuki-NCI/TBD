@@ -8,6 +8,6 @@ The workflow has five stages.
 4. Return only the completed `final/endothelial_nuclei` bundle to Windows and review the three-class labels (endothelial / non-endothelial / uncertain) in the Browser.
 5. Explicitly approve the model, then run `ib4-mask foxo1-quantify` to output aggregate intensities for the nucleus, cytoplasm, and combined compartments.
 
-Nucleus-candidate results are saved atomically by Retina, and completed tasks are skipped when the workflow is rerun. FOXO1 (ch01) is not used as a candidate-selection feature and remains isolated until quantification. Candidates are image-based estimates and do not constitute definitive proof of endothelial-cell identity.
+Nucleus-candidate results for each Retina are written to a temporary location, validated, and then moved into their final location. Completed tasks are skipped when the workflow is rerun. FOXO1 (ch01) is not used as a candidate-selection feature and remains isolated until quantification. Candidates are image-based estimates and do not constitute definitive proof of endothelial-cell identity.
 
 **Prepare nuclei** in the Browser is not the place to run large-image processing. Proceed to review only when the HPC result is `ready`.

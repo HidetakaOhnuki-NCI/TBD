@@ -6,7 +6,7 @@ Date: 2026-07-17
 
 - One-, three-, and five-plane logical OR: covered by pixel-exact parameterized tests.
 - ch01 maximum-intensity projection: covered by pixel-exact tests.
-- Background median, ROI restriction, zero clipping, raw/corrected metrics, saturation, dtypes, atomic publication, checksums, resume, overwrite, and Browser states: covered by focused automated tests.
+- Background median, ROI restriction, zero clipping, raw/corrected metrics, saturation, dtypes, validation of temporary outputs before final publication, checksums, resume, overwrite, and Browser states: covered by focused automated tests.
 
 ## Representative real-data candidates
 
