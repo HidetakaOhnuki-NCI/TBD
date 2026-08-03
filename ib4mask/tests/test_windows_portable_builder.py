@@ -17,6 +17,13 @@ from scripts.build_windows_portable import (
 import pytest
 
 
+def _contains_japanese_script(text: str) -> bool:
+    return any(
+        0x3040 <= ord(character) <= 0x30FF or 0x4E00 <= ord(character) <= 0x9FFF
+        for character in text
+    )
+
+
 def test_launchers_resolve_from_package_location_and_accept_overrides():
     powershell = render_launcher_ps1()
     cmd = render_launcher_cmd()
@@ -140,6 +147,10 @@ def test_builder_assembles_package_in_path_with_spaces(tmp_path: Path):
     assert not (output / "runtime" / "Lib" / "site-packages" / "do_not_copy.txt").exists()
     assert (output / "app" / "src" / "ib4mask" / "__init__.py").is_file()
     assert (output / "launch_browser.cmd").is_file()
+    portable_readme = output / "README_portable.md"
+    assert portable_readme.is_file()
+    assert not (output / "README_portable_ja.md").exists()
+    assert not _contains_japanese_script(portable_readme.read_text(encoding="utf-8"))
     assert (output / "checksums.sha256").is_file()
 
 
