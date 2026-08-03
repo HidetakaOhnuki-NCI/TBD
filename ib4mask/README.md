@@ -15,7 +15,23 @@ ib4-mask nuclei-run-local --manifest synthetic_run/manifest.json --workers 2
 ib4-mask nuclei-bundle-check synthetic_run/final/endothelial_nuclei
 ```
 
-For cluster execution, see `hpc/` and `containers/`. For the complete Japanese transfer and operation guide, see [README_ja.md](README_ja.md).
+For cluster execution, see `hpc/` and `containers/`. The complete English documentation is listed below. For the Japanese transfer and operation guide, see [README_ja.md](README_ja.md).
+
+## Documentation
+
+1. [Overview](docs/en/00_overview.md)
+2. [Installation from GitHub](docs/en/01_installation_from_github.md)
+3. [Smoke test with synthetic data](docs/en/02_synthetic_data_smoke_test.md)
+4. [Files to transfer to Biowulf](docs/en/03_files_to_transfer_to_biowulf.md)
+5. [Submit Slurm jobs](docs/en/04_submit_slurm_jobs.md)
+6. [Monitor progress and rerun failed jobs](docs/en/05_monitor_progress_and_rerun_failed_jobs.md)
+7. [Return results to Windows](docs/en/06_return_results_to_windows.md)
+8. [Review nucleus candidates in the Browser](docs/en/07_review_nucleus_candidates_in_browser.md)
+9. [FOXO1 quantification](docs/en/08_foxo1_quantification.md)
+10. [Methods and citation](docs/en/09_methods_and_citation.md)
+11. [Troubleshooting](docs/en/10_troubleshooting.md)
+12. [FOXO1 rolling-ball and GMM quantification](docs/en/11_foxo1_rolling_ball_gmm_quantification.md)
+13. [Windows portable package](docs/en/13_windows_portable.md)
 
 ## Browser 2D IB4-union FOXO1 quantification
 
@@ -33,7 +49,7 @@ The independent `<project>/foxo1_mip_fdr_quantification/foxo1_quadrant_summary.c
 
 ## Windows portable package
 
-The reproducible builder `scripts/build_windows_portable.py` assembles a Windows x64 folder distribution containing Python 3.12, required CPU binary dependencies, the current Browser application, relative-path launchers, provenance, and SHA-256 checksums. The generated distribution is kept outside Git and does not require an installed Python, Git, Codex, or a fixed USB drive letter. See `docs/ja/13_Windows_Portable版.md` for extraction, launch, project override, and integrity instructions.
+The reproducible builder `scripts/build_windows_portable.py` assembles a Windows x64 folder distribution containing Python 3.12, required CPU binary dependencies, the current Browser application, relative-path launchers, provenance, and SHA-256 checksums. The generated distribution is kept outside Git and does not require an installed Python, Git, Codex, or a fixed USB drive letter. See [Windows Portable Package](docs/en/13_windows_portable.md) for extraction, launch, project override, and integrity instructions.
 
 ## Reproducibility boundary
 
