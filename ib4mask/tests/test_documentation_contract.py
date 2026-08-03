@@ -124,7 +124,7 @@ def test_english_rolling_ball_documentation_has_required_scientific_contract():
     for citation in (
         "10.1109/MC.1983.1654163",
         "10.7717/peerj.453",
-        "10.5555/1953048.2078195",
+        "https://jmlr.org/papers/v12/pedregosa11a.html",
         "10.1038/s41592-019-0686-2",
         "10.1038/s41586-020-2649-2",
     ):

@@ -397,7 +397,7 @@ def run_foxo1_rolling_ball_project(
         "citations": [
             "Sternberg SR. Computer. 1983;16(1):22-34. doi:10.1109/MC.1983.1654163",
             "van der Walt S et al. PeerJ. 2014;2:e453. doi:10.7717/peerj.453",
-            "Pedregosa F et al. JMLR. 2011;12:2825-2830",
+            "Pedregosa F et al. JMLR. 2011;12(85):2825-2830. https://jmlr.org/papers/v12/pedregosa11a.html",
         ],
     })
     checksum_rows: list[dict[str, Any]] = []

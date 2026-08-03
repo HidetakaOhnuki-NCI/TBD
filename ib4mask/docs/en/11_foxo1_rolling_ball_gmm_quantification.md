@@ -95,7 +95,7 @@ For each Z plane of the FOXO1 images, a local background surface with a physical
 
 1. Sternberg SR. Biomedical Image Processing. *Computer*. 1983;16(1):22–34. https://doi.org/10.1109/MC.1983.1654163
 2. van der Walt S, et al. scikit-image: image processing in Python. *PeerJ*. 2014;2:e453. https://doi.org/10.7717/peerj.453
-3. Pedregosa F, et al. Scikit-learn: Machine Learning in Python. *JMLR*. 2011;12:2825–2830. https://doi.org/10.5555/1953048.2078195
+3. Pedregosa F, et al. Scikit-learn: Machine Learning in Python. *JMLR*. 2011;12(85):2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html
 4. Harris CR, et al. Array programming with NumPy. *Nature*. 2020;585:357–362. https://doi.org/10.1038/s41586-020-2649-2
 5. Virtanen P, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*. 2020;17:261–272. https://doi.org/10.1038/s41592-019-0686-2
 6. Schneider CA, Rasband WS, Eliceiri KW. NIH Image to ImageJ: 25 years of image analysis. *Nature Methods*. 2012;9:671–675. https://doi.org/10.1038/nmeth.2089
